@@ -321,8 +321,8 @@ footer a{color:var(--muted)}
         <dt><span class="en">Languages</span><span class="ru">Языки</span></dt><dd><span class="en">Azerbaijani (native) · Russian C1 · Turkish C1 · English A2-B1</span><span class="ru">Азербайджанский (родной) · русский C1 · турецкий C1 · английский A2-B1</span></dd>
       </dl>
       <div class="cta">
-        <a class="btn solid ig-only" href="https://x40s.github.io/Resume/cv/Huseyn_Babayev_CV_iGaming.pdf" target="_blank" rel="noopener"><i data-lucide="file-down" class="i"></i><span class="en">Download CV · iGaming</span><span class="ru">Скачать CV · iGaming</span></a>
-        <a class="btn solid gd-only" href="https://x40s.github.io/Resume/cv/Huseyn_Babayev_CV_Game_Designer.pdf" target="_blank" rel="noopener"><i data-lucide="file-down" class="i"></i><span class="en">Download CV · Game Design</span><span class="ru">Скачать CV · Game Design</span></a>
+        <a class="btn solid ig-only" href="https://x40s.github.io/Resume/cv/Huseyn_Babayev_CV_iGaming.pdf" data-cv="iGaming" target="_blank" rel="noopener"><i data-lucide="file-down" class="i"></i><span class="en">Download CV · iGaming</span><span class="ru">Скачать CV · iGaming</span></a>
+        <a class="btn solid gd-only" href="https://x40s.github.io/Resume/cv/Huseyn_Babayev_CV_Game_Designer.pdf" data-cv="Game_Designer" target="_blank" rel="noopener"><i data-lucide="file-down" class="i"></i><span class="en">Download CV · Game Design</span><span class="ru">Скачать CV · Game Design</span></a>
         <a class="btn" href="#contact"><span class="en">Contact</span><span class="ru">Связаться</span></a>
       </div>
     </div>
@@ -606,6 +606,7 @@ footer a{color:var(--muted)}
   function setLang(l){lang=l;root.dataset.lang=l;root.lang=l;
     document.querySelectorAll('button[data-l]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
     try{localStorage.setItem('hb-lang',l)}catch(e){}
+    document.querySelectorAll('a[data-cv]').forEach(a=>{a.href='https://x40s.github.io/Resume/cv/Huseyn_Babayev_CV_'+a.dataset.cv+(l==='ru'?'':'_'+l.toUpperCase())+'.pdf'});
     tlRender();caseRender()}
   document.querySelectorAll('button[data-l]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
 
